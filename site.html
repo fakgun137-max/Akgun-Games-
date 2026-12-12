@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akgün Games</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-dark: #090d16;
+            --bg-card: #111827;
+            --bg-card-hover: #182236;
+            --accent-blue: #38bdf8;
+            --accent-emerald: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(9, 13, 22, 0.9);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 18px 24px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-emerald));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .hero {
+            padding: 46px 24px 18px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.14), transparent 65%);
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 44px);
+            font-weight: 900;
+            letter-spacing: 0.3px;
+        }
+
+        .section {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 28px 24px 48px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .game-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s, border-color 0.25s, background 0.25s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.4);
+            background: var(--bg-card-hover);
+        }
+
+        .game-art {
+            position: relative;
+            width: 100%;
+            height: 196px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* 1. Oyun Afiş Görseli: ara sokaklar(frt) */
+        .art-arasokaklar {
+            background:
+                linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(29, 78, 216, 0.45)),
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.03) 0px,
+                    rgba(255, 255, 255, 0.03) 2px,
+                    transparent 2px,
+                    transparent 36px
+                ),
+                linear-gradient(180deg, #0f172a 0%, #1e3a8a 60%, #0ea5e9 100%);
+        }
+
+        .art-arasokaklar::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 68px;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(250, 204, 21, 0.85) 0px,
+                rgba(250, 204, 21, 0.85) 14px,
+                transparent 14px,
+                transparent 26px
+            );
+            opacity: 0.75;
+        }
+
+        /* 2. Oyun Afiş Görseli: Petrolkent Sefiri */
+        .art-petrolkent {
+            background:
+                linear-gradient(135deg, rgba(17, 24, 39, 0.78), rgba(185, 28, 28, 0.5)),
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(249, 115, 22, 0.07) 0px,
+                    rgba(249, 115, 22, 0.07) 10px,
+                    transparent 10px,
+                    transparent 20px
+                ),
+                linear-gradient(180deg, #18181b 0%, #7f1d1d 65%, #ea580c 100%);
+        }
+
+        /* 3. Oyun Afiş Görseli: Yakında */
+        .art-soon {
+            background:
+                radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.25), transparent 70%),
+                linear-gradient(160deg, #0f172a 0%, #111827 60%, #064e3b 100%);
+        }
+
+        .art-title {
+            position: relative;
+            z-index: 2;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+            letter-spacing: 1.5px;
+        }
+
+        .art-title-drive {
+            font-size: 26px;
+            color: #f8fafc;
+            text-shadow: 0 4px 18px rgba(2, 132, 199, 0.85), 0 2px 0 #0f172a;
+        }
+
+        .art-title-drive span {
+            display: block;
+            font-size: 15px;
+            color: #fde047;
+            letter-spacing: 3px;
+            margin-top: 6px;
+        }
+
+        .art-title-action {
+            font-size: 27px;
+            color: #fff7ed;
+            text-shadow: 0 4px 20px rgba(220, 38, 38, 0.9), 0 2px 0 #18181b;
+        }
+
+        .art-title-action span {
+            display: block;
+            font-size: 13px;
+            color: #fdba74;
+            letter-spacing: 3.5px;
+            margin-top: 6px;
+        }
+
+        .art-title-soon {
+            font-size: 22px;
+            color: #a7f3d0;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 16px rgba(16, 185, 129, 0.45);
+        }
+
+        .tag-pill {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(9, 13, 22, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #f8fafc;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            z-index: 3;
+        }
+
+        .game-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .game-body h2 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .game-body p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
+        .play-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--accent-blue);
+            font-weight: 800;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .play-link:hover {
+            background: var(--accent-blue);
+            color: #090d16;
+        }
+
+        .play-link.disabled {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--border-subtle);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        footer {
+            margin-top: 24px;
+            border-top: 1px solid var(--border-subtle);
+            background: #060910;
+            padding: 40px 24px 32px;
+            text-align: center;
+        }
+
+        .contact-card {
+            max-width: 520px;
+            margin: 0 auto 22px;
+            background: linear-gradient(145deg, rgba(17, 24, 39, 0.92), rgba(30, 41, 59, 0.65));
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 24px 20px;
+        }
+
+        .contact-card p {
+            color: #e2e8f0;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .insta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            box-shadow: 0 8px 22px rgba(220, 39, 67, 0.35);
+            transition: transform 0.2s;
+        }
+
+        .insta-btn:hover {
+            transform: scale(1.04);
+        }
+
+        .copyright {
+            color: #64748b;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Akgün Games</a>
+    </header>
+
+    <section class="hero">
+        <h1>Akgün Games</h1>
+    </section>
+
+    <main class="section">
+        <div class="games-grid">
+            <article class="game-card">
+                <div class="game-art art-arasokaklar">
+                    <span class="tag-pill">3D SÜRÜŞ</span>
+                    <div class="art-title art-title-drive">
+                        ARA SOKAKLAR
+                        <span>(FRT)</span>
+                    </div>
+                </div>
+                <div class="game-body">
+                    <h2>ara sokaklar(frt)</h2>
+                    <p>Dokulu asfalt, trafik ve kombo sistemiyle akıcı otoyol sürüşü.</p>
+                    <a href="arasokaklar.html" class="play-link">▶ Oyna</a>
+                </div>
+            </article>
+
+            <article class="game-card">
+                <div class="game-art art-petrolkent">
+                    <span class="tag-pill">3D AKSİYON</span>
+                    <div class="art-title art-title-action">
+                        PETROLKENT SEFİRİ
+                        <span>SOKAK SAVAŞI</span>
+                    </div>
+                </div>
+                <div class="game-body">
+                    <h2>Petrolkent Sefiri</h2>
+                    <p>Ana sokakta düşmanları temizle, bölgeyi kontrol altına al.</p>
+                    <a href="petrolkent-sefiri.html" class="play-link">▶ Oyna</a>
+                </div>
+            </article>
+
+            <article class="game-card">
+                <div class="game-art art-soon">
+                    <span class="tag-pill">YAKINDA</span>
+                    <div class="art-title art-title-soon">
+                        YENİ PROJE
+                    </div>
+                </div>
+                <div class="game-body">
+                    <h2>Yeni Proje</h2>
+                    <p>Akgün Games için yeni oyun geliştirme aşamasında.</p>
+                    <a href="#" class="play-link disabled">Yakında</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <div class="contact-card">
+            <p>iletişim için instagram hesabım:firat_akg72</p>
+            <a href="https://instagram.com/firat_akg72" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                📸 firat_akg72
+            </a>
+        </div>
+        <div class="copyright">© 2026 Akgün Games</div>
+    </footer>
+
+</body>
+</html>
